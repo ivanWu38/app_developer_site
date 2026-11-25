@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotle. Guess the Artist Game for iPhone and iPad</title>
+  <meta name="description" content="Spotle is a daily music guessing game. Name the mystery artist in ten guesses using six clues. Debut year, members, gender, genre, country and fame. One new artist every day, plus unlimited practice packs.">
+  <link rel="canonical" href="https://ikuheikure.xyz/apps/spotle/">
+  <style>
+    :root{
+      --paper:#F7F0E1; --card:#FBF6EA; --ink:#17140F; --muted:#554D41; --line:rgba(23,20,15,.2);
+      --orange:#D9541E; --orange-deep:#AD3C0D; --gold:#F2B632; --teal:#0F5C5C; --hit:#1B7046; --off:#EDE2CB;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--paper);color:var(--ink);
+      font:17px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+    .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+    a{color:var(--orange-deep)}
+    .caps{font:700 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+    header{padding:56px 0 40px;display:grid;grid-template-columns:1fr 330px;gap:36px;align-items:center}
+    @media (max-width:760px){header{grid-template-columns:1fr;padding-top:36px}}
+    .icon{width:88px;height:88px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+    h1{font-size:54px;line-height:1;margin:18px 0 6px;font-weight:900;font-style:italic;letter-spacing:-.02em}
+    .tagline{font-size:20px;line-height:1.5;margin:14px 0 24px;max-width:26em}
+    .badge{display:inline-block;background:var(--ink);color:var(--paper);border-radius:8px;padding:11px 22px;
+      text-decoration:none;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .badge small{display:block;font-weight:400;font-size:11px;opacity:.8}
+    .badge:hover{opacity:.88}
+
+    /* 首屏的小動畫：一手猜測，六格依序翻開 */
+    .demo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.12)}
+    .demo .who{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700;font-size:20px;min-height:34px}
+    .demo .seal{width:32px;height:32px;border-radius:50%;background:#9A4B6B;color:#fff;display:flex;align-items:center;justify-content:center;
+      font:700 13px -apple-system,sans-serif;flex:none}
+    .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+    .tile{border-radius:6px;padding:7px 9px 8px;background:var(--off);border:1.5px solid var(--ink);min-height:58px;
+      transition:transform .35s ease, background .2s, color .2s, border-color .2s;transform:rotateX(0)}
+    .tile .k{display:block;font:700 11px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+    .tile .v{display:block;font:700 20px/1.2 -apple-system,"Helvetica Neue",Arial,sans-serif;margin-top:4px}
+    .tile.blank .v{opacity:0}
+    .tile.flip{transform:rotateX(90deg)}
+    .tile.hit{background:var(--hit);border-color:var(--hit);color:#FBF6EA}
+    .tile.close{background:var(--gold);border-color:var(--gold)}
+    .left{margin-top:10px;text-align:right}
+    .left b{font-size:24px;color:var(--orange-deep);font-weight:900}
+    .note{font-size:14px;color:var(--muted);text-align:center;margin-top:8px;font-style:italic}
+
+    section{padding:36px 0;border-top:1px solid var(--line)}
+    h2{font-size:30px;margin:0 0 16px;font-weight:900;font-style:italic;letter-spacing:-.01em}
+    h3{font-size:18px;margin:22px 0 6px}
+    p{margin:8px 0}
+    .muted{color:var(--muted)}
+    .rules li{margin:6px 0}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+    .feat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+    .feat b{display:block;margin-bottom:4px;font-size:17px}
+    .feat p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+    .privacy p,.privacy li{font-size:16px}
+    footer{padding:30px 0 56px;color:var(--muted);font-size:14.5px;text-align:center;border-top:1px solid var(--line)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div>
+        <img class="icon" src="icon.png" alt="Spotle app icon" width="88" height="88">
+        <h1>Spotle</h1>
+        <div class="caps">Guess the artist</div>
+        <p class="tagline">One mystery artist every day. Ten guesses. Six clues after each one tell you how close you are. No audio needed, just what you know about music.</p>
+        <a class="badge" href="https://apps.apple.com/app/id6838592565"><small>Download on the</small>App Store</a>
+      </div>
+      <div aria-hidden="true">
+        <div class="demo">
+          <div class="who"><span class="seal" id="seal">TS</span><span id="who">Taylor Swift</span></div>
+          <div class="tiles" id="tiles"></div>
+          <div class="left"><b id="left">1,255</b> <span class="caps">artists still fit</span></div>
+        </div>
+        <p class="note">A guess, as the game shows it.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>How it works</h2>
+      <ul class="rules">
+        <li><b>Type any singer or band.</b> Each guess is compared with the mystery artist on six facts. Debut year, number of members, gender, genre, country and fame.</li>
+        <li><b>Green is a match.</b> Yellow means close. Arrows point you earlier or later, bigger or smaller.</li>
+        <li><b>A running summary</b> keeps everything you have learned and counts how many artists still fit.</li>
+        <li><b>Three hints</b> open up after your third guess. A signature song, then the first letter and length of the name, then a shortlist of five. Hints never cost a guess.</li>
+        <li><b>Solve it</b> and read the liner notes. Hometown, debut album and the songs the artist is known for.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Why Spotle</h2>
+      <div class="features">
+        <div class="feat"><b>A new artist every day</b><p>Everyone gets the same mystery artist. Missed a day? The archive lets you go back and play it.</p></div>
+        <div class="feat"><b>Unlimited play</b><p>Practice packs keep going as long as you like. All Stars, then every decade from the 80s to the 20s, plus packs by genre.</p></div>
+        <div class="feat"><b>Play it on mute</b><p>No audio clips, no photos, no lyrics. It is a game about what you know, so it works on the train, in a meeting, or in bed.</p></div>
+        <div class="feat"><b>Over 1,200 artists</b><p>Twelve genres, from stadium legends to current chart names. Every entry is checked against open data.</p></div>
+        <div class="feat"><b>Share without spoilers</b><p>Your result becomes a record sleeve to send to friends. It shows how you did, not who it was.</p></div>
+        <div class="feat"><b>Made with care</b><p>24 achievements, full stats, light and dark themes, colorblind shapes on every tile, and a streak that follows you to a new phone with iCloud.</p></div>
+      </div>
+      <p class="muted" style="margin-top:16px">Spotle is free to play with ads. One optional purchase removes every ad, makes all hints free, opens the whole archive and unlocks the extra packs. It is not a subscription.</p>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="muted">Effective from November 25, 2026.</p>
+      <p>Spotle ("the app") is developed and published by the developer listed on its App Store page. This policy explains what information the app handles and how.</p>
+
+      <h3>No account, local first</h3>
+      <p>The app needs no account and no sign in. Your game progress, statistics, streaks, achievements and settings are stored on your device. We do not run a server that receives them.</p>
+
+      <h3>iCloud sync</h3>
+      <p>If you are signed in to iCloud on your device, the app saves your statistics, streak, achievements and unlocked archive days to your own iCloud account so they follow you to a new device. That data stays in your iCloud account under Apple's control. We cannot see it. You can turn this off for the app in iOS Settings under your Apple Account and iCloud.</p>
+
+      <h3>Advertising</h3>
+      <p>The free version shows ads served by Google AdMob. After your first game the app asks for the iOS tracking permission. If you allow it, AdMob may use your device's advertising identifier to show more relevant ads. If you decline, you still see ads but they are not based on tracking. You can change your answer at any time in iOS Settings under Privacy and Tracking. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for how Google handles this data. Buying Spotle Pro removes all advertising from the app.</p>
+
+      <h3>Analytics</h3>
+      <p>We use Google Firebase Analytics to collect anonymous usage data, for example how many games are started and finished, which hints are used, and whether the purchase screen was opened. This helps us improve the game. It is not linked to your name, email or any account, and we do not use it to identify you.</p>
+
+      <h3>Purchases</h3>
+      <p>The in app purchase is processed entirely by Apple. We never see or store your payment details.</p>
+
+      <h3>Notifications</h3>
+      <p>The daily reminder is optional and off by default. It is scheduled on your device and does not use a server.</p>
+
+      <h3>Children</h3>
+      <p>The app is a general audience music trivia game and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h3>Where the facts come from</h3>
+      <p>Artist facts in the game are compiled from Wikidata, MusicBrainz core data and Wikimedia pageview statistics, all available under open licenses. Spotle is an independent game. It is not affiliated with or endorsed by Wikimedia, MusicBrainz, or any artist, label or music service named in it.</p>
+
+      <h3>Changes and contact</h3>
+      <p>If this policy changes, the updated version will be posted on this page with a new date. Questions? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Spotted a wrong fact, found a bug, or want an artist added? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>. Screenshots always help.</p>
+    </section>
+
+    <footer>
+      <a href="https://apps.apple.com/app/id6838592565">Spotle on the App Store</a> · <a href="/">All our apps</a>
+    </footer>
+  </div>
+
+  <script>
+    // 小動畫：三手猜測輪流播，六格依序翻開，右下角的人數跟著變少。
+    const rounds = [
+      { seal: "TS", who: "Taylor Swift",    left: "214", cells: [["Debut","2006 ▼","off"],["Members","Solo","hit"],["Gender","Female","off"],["Genre","Pop","off"],["Country","USA","hit"],["Fame","#2 ▲","off"]] },
+      { seal: "EP", who: "Elvis Presley",   left: "28",  cells: [["Debut","1956 ▲","off"],["Members","Solo","hit"],["Gender","Male","hit"],["Genre","Rock","hit"],["Country","USA","hit"],["Fame","#3 ▲","off"]] },
+      { seal: "JH", who: "Jimi Hendrix",    left: "1",   cells: [["Debut","1967","hit"],["Members","Solo","hit"],["Gender","Male","hit"],["Genre","Rock","hit"],["Country","USA","hit"],["Fame","#56","hit"]] },
+    ];
+    const box = document.getElementById("tiles"), who = document.getElementById("who"), seal = document.getElementById("seal"), left = document.getElementById("left");
+    const tiles = [];
+    for (let i = 0; i < 6; i++) {
+      const t = document.createElement("div"); t.className = "tile blank";
+      t.innerHTML = '<span class="k"></span><span class="v">&nbsp;</span>';
+      box.appendChild(t); tiles.push(t);
+    }
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function show(r) {
+      who.textContent = r.who; seal.textContent = r.seal;
+      tiles.forEach((t, i) => { t.className = "tile blank"; t.querySelector(".k").textContent = r.cells[i][0]; t.querySelector(".v").innerHTML = "&nbsp;"; });
+      r.cells.forEach((c, i) => setTimeout(() => {
+        const t = tiles[i];
+        if (!still) t.classList.add("flip");
+        setTimeout(() => { t.className = "tile " + (c[2] === "off" ? "" : c[2]); t.querySelector(".v").textContent = c[1]; }, still ? 0 : 180);
+      }, 500 + i * 260));
+      setTimeout(() => { left.textContent = r.left; }, 500 + 6 * 260 + 200);
+    }
+    let n = 0;
+    function loop() { if (n % rounds.length === 0) left.textContent = "1,255"; show(rounds[n % rounds.length]); n++; setTimeout(loop, 4200); }
+    loop();
+  </script>
+</body>
+</html>
