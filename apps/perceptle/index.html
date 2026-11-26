@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perceptle. A daily perception game for iPhone and iPad</title>
+  <meta name="description" content="Perceptle is a daily game with five quick tests of your senses. Count dots at a glance, guess where a ball lands, set an angle by eye, keep a beat and split a line. Two minutes, one grade.">
+  <link rel="canonical" href="https://ikuheikure.xyz/apps/perceptle/">
+  <style>
+    :root{--paper:#fbf8f3;--card:#fff;--ink:#17161c;--muted:#5d5a66;--shade:#e6e0d6;
+      --count:#ff5a36;--track:#ffb400;--angle:#2bb673;--tempo:#3d7bff;--split:#b05cff}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--paper);color:var(--ink);
+      font:17px/1.65 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+    a{color:#2a61db}
+    header{padding:52px 0 40px;display:grid;grid-template-columns:1fr 330px;gap:36px;align-items:center}
+    @media (max-width:760px){header{grid-template-columns:1fr;padding-top:34px}}
+    .icon{width:92px;height:92px;border-radius:22px;box-shadow:0 6px 0 var(--shade),0 14px 28px rgba(0,0,0,.14)}
+    h1{font-size:56px;line-height:1;margin:18px 0 8px;font-weight:900;letter-spacing:-.03em}
+    .dots{display:flex;gap:8px;margin:10px 0 2px}
+    .dots i{width:22px;height:22px;border-radius:50%}
+    .tagline{font-size:20px;line-height:1.5;margin:14px 0 24px;max-width:25em;color:var(--muted);font-weight:600}
+    .badge{display:inline-block;background:var(--ink);color:#fff;border-radius:18px;padding:12px 24px;text-decoration:none;font-weight:800;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+    .badge small{display:block;font-weight:600;font-size:11px;opacity:.8}
+    .badge:hover{transform:translateY(1px)}
+
+    /* 首屏的小動畫：點閃一下、消失、問有幾個、揭曉 */
+    .demo{background:var(--card);border-radius:30px;padding:14px;box-shadow:0 8px 0 var(--shade),0 20px 40px rgba(0,0,0,.1)}
+    .demo .top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px;padding:2px 6px 10px}
+    .demo .pill{font-size:13px;font-weight:800;background:var(--paper);border-radius:99px;padding:4px 12px;box-shadow:0 3px 0 var(--shade)}
+    .field{position:relative;height:300px;border-radius:22px;background:var(--paper);overflow:hidden}
+    .field i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--ink);transition:opacity .25s}
+    .ask{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transition:opacity .25s}
+    .ask b{font-size:64px;line-height:1}
+    .ask span{font-size:22px;color:var(--muted)}
+    .slip{margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;font-weight:900;padding:4px 8px;min-height:44px}
+    .slip b{font-size:34px}.slip em{font-style:normal;color:var(--count);font-size:22px;margin-left:6px}
+    .note{font-size:14px;color:var(--muted);text-align:center;margin-top:12px}
+
+    section{padding:38px 0;border-top:2px solid var(--shade)}
+    h2{font-size:32px;margin:0 0 16px;font-weight:900;letter-spacing:-.02em}
+    h3{font-size:18px;margin:22px 0 6px}
+    p{margin:8px 0}
+    .muted{color:var(--muted)}
+    .tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+    .test{color:#fff;border-radius:24px;padding:16px 18px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+    .test b{display:block;font-size:22px;font-weight:900}
+    .test p{margin:4px 0 0;font-size:15px;line-height:1.45;font-weight:600}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+    .feat{background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 5px 0 var(--shade)}
+    .feat b{display:block;margin-bottom:4px;font-size:17px}
+    .feat p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+    .privacy p,.privacy li{font-size:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    footer{padding:30px 0 56px;color:var(--muted);font-size:14.5px;text-align:center;border-top:2px solid var(--shade)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div>
+        <img class="icon" src="icon.png" alt="Perceptle app icon" width="92" height="92">
+        <h1>Perceptle</h1>
+        <div class="dots" aria-hidden="true"><i style="background:var(--count)"></i><i style="background:var(--track)"></i><i style="background:var(--angle)"></i><i style="background:var(--tempo)"></i><i style="background:var(--split)"></i></div>
+        <p class="tagline">Five quick tests of your eyes and ears, new every day. How many dots? Where will the ball land? Can you keep the beat? Two minutes, one grade.</p>
+        <a class="badge" href="https://apps.apple.com/app/id6839485636"><small>Download on the</small>App Store</a>
+      </div>
+      <div aria-hidden="true">
+        <div class="demo">
+          <div class="top"><span>Count</span><span class="pill">1 of 5</span></div>
+          <div class="field" id="field"><div class="ask" id="ask" style="opacity:0"><b id="big"></b><span id="small"></span></div></div>
+          <div class="slip"><span id="pts"></span><span id="verdict" class="muted"></span></div>
+        </div>
+        <p class="note">The first test of the day, as the game shows it.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Five tests, one score</h2>
+      <div class="tests">
+        <div class="test" style="background:var(--count)"><b>Count</b><p>Dots flash for two seconds. How many were there?</p></div>
+        <div class="test" style="background:var(--track)"><b>Track</b><p>A ball vanishes in mid-air. Mark where it lands.</p></div>
+        <div class="test" style="background:var(--angle)"><b>Angle</b><p>Turn a line to the angle shown. No tick marks.</p></div>
+        <div class="test" style="background:var(--tempo)"><b>Tempo</b><p>Hear four beats, then keep tapping in time alone.</p></div>
+        <div class="test" style="background:var(--split)"><b>Split</b><p>Mark a fraction of the way along a line.</p></div>
+      </div>
+      <p class="muted" style="margin-top:16px">There is no timer to race. Each test scores up to 100 by how close you get. The five scores average into a daily grade from S to F, and everyone gets the same five tests each day.</p>
+    </section>
+
+    <section>
+      <h2>Why Perceptle</h2>
+      <div class="features">
+        <div class="feat"><b>See how close you were</b><p>After every answer the real answer appears next to yours, with how far off you were and in which direction.</p></div>
+        <div class="feat"><b>Learn your leanings</b><p>Your Profile adds up your misses and tells you what they have in common. Maybe you always count low, or speed up the beat.</p></div>
+        <div class="feat"><b>Practice in the Lab</b><p>Train any single test as often as you like, plus three extra ones. Timing, Size and Hue. Lab rounds never touch your daily score.</p></div>
+        <div class="feat"><b>Twist Fridays</b><p>Every Friday all five tests come with a twist. Count only the orange dots. Tap on every other beat.</p></div>
+        <div class="feat"><b>Streaks and achievements</b><p>Keep a daily streak, collect twenty achievements, and go back to play the days you missed.</p></div>
+        <div class="feat"><b>Fair by design</b><p>Nothing is sent until you lock in your answer. Tempo is timed from the instant your finger lands. An interrupted test starts over.</p></div>
+      </div>
+      <p class="muted" style="margin-top:16px">Perceptle is free to play with ads. One optional purchase removes every ad, opens every past day, lifts the daily limit on the three extra Lab tests and shows your full trend charts. It is not a subscription.</p>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="muted">Effective from November 26, 2026.</p>
+      <p>Perceptle ("the app") is developed and published by the developer listed on its App Store page. This policy explains what information the app handles and how.</p>
+
+      <h3>No account, local first</h3>
+      <p>The app needs no account and no sign in. Your results, streaks, achievements, practice history and settings are stored on your device. We do not run a server that receives them, and your scores are not uploaded or compared with other players.</p>
+
+      <h3>Advertising</h3>
+      <p>The free version shows ads served by Google AdMob. The first time you open the app, after the short tutorial, it asks for the iOS tracking permission. If you allow it, AdMob may use your device's advertising identifier to show more relevant ads. If you decline, you still see ads but they are not based on tracking. You can change your answer at any time in iOS Settings under Privacy and Tracking. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for how Google handles this data. Buying Perceptle Pro removes all advertising from the app.</p>
+
+      <h3>Analytics</h3>
+      <p>We use Google Firebase Analytics to collect anonymous usage data, for example how many sessions are started and finished, which tests are practiced, and whether the purchase screen was opened. This helps us improve the game. It is not linked to your name, email or any account, and we do not use it to identify you.</p>
+
+      <h3>Purchases</h3>
+      <p>The in app purchase is processed entirely by Apple. We never see or store your payment details.</p>
+
+      <h3>Notifications</h3>
+      <p>The daily reminder is optional and off by default. It is scheduled on your device and does not use a server.</p>
+
+      <h3>Children</h3>
+      <p>The app is a general audience game and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h3>Changes and contact</h3>
+      <p>If this policy changes, the updated version will be posted on this page with a new date. Questions? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Found a bug, think a score was unfair, or have an idea for a new test? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>. Screenshots always help.</p>
+    </section>
+
+    <footer>
+      <a href="https://apps.apple.com/app/id6839485636">Perceptle on the App Store</a> · <a href="/">All our apps</a>
+    </footer>
+  </div>
+
+  <script>
+    // 小動畫：一片點閃一下 → 消失並問有幾個 → 揭曉正解與分數。三輪輪流播。
+    const rounds = [{ n: 58, guess: 52, pts: 95, verdict: "6 under" }, { n: 71, guess: 80, pts: 92, verdict: "9 over" }, { n: 46, guess: 46, pts: 100, verdict: "Exactly right" }];
+    const field = document.getElementById("field"), ask = document.getElementById("ask"), big = document.getElementById("big"),
+          small = document.getElementById("small"), pts = document.getElementById("pts"), verdict = document.getElementById("verdict");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    let k = 0;
+    function play() {
+      const r = rounds[k++ % rounds.length];
+      field.querySelectorAll("i").forEach(d => d.remove());
+      ask.style.opacity = 0; pts.textContent = ""; verdict.textContent = "";
+      for (let i = 0; i < r.n; i++) {
+        const d = document.createElement("i");
+        d.style.left = (4 + rnd() * 90) + "%"; d.style.top = (4 + rnd() * 90) + "%";
+        field.appendChild(d);
+      }
+      const dots = field.querySelectorAll("i");
+      setTimeout(() => { dots.forEach(d => d.style.opacity = 0); big.textContent = ""; small.textContent = "How many?"; ask.style.opacity = 1; }, still ? 2400 : 2000);
+      setTimeout(() => { big.textContent = r.guess; small.textContent = "your guess"; }, 3200);
+      setTimeout(() => { dots.forEach(d => d.style.opacity = .22); big.textContent = r.n; small.textContent = "you said " + r.guess;
+                         pts.innerHTML = "<b>" + r.pts + "</b><em>" + (r.pts >= 95 ? "S" : "A") + "</em>"; verdict.textContent = r.verdict; }, 4400);
+      setTimeout(play, 7200);
+    }
+    play();
+  </script>
+</body>
+</html>
