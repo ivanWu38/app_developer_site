@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rare Catch. A daily trivia dive for iPhone and iPad</title>
+  <meta name="description" content="Rare Catch is a daily trivia game where every question has dozens of right answers. The rarer your answer, the deeper you dive. Seven questions a day, a free dive mode, and no subscription.">
+  <link rel="canonical" href="https://ikuheikure.xyz/apps/rare-catch/">
+  <style>
+    :root{--sea0:#0e3438;--sea1:#0b2830;--sea2:#081c26;--sea3:#05121b;--panel:#04181c;--rim:#2d6a66;--rimdim:#1e4a4d;
+      --ink:#eafff7;--dim:#8fb8ad;--faint:#5f938e;--amber:#ffe08a;--action:#ff9f43;--mint:#7fe3c8;
+      --t0:#a8c8dc;--t1:#6fd6e8;--t2:#ff6b6b;--t3:#c792ea;--t4:#ffe08a}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--sea1);color:var(--ink);font:17px/1.65 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+    a{color:var(--mint)}
+    .px{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    header{padding:50px 0 40px;display:grid;grid-template-columns:1fr 340px;gap:36px;align-items:center}
+    @media (max-width:780px){header{grid-template-columns:1fr;padding-top:32px}}
+    .icon{width:92px;height:92px;border:3px solid var(--rim);box-shadow:5px 5px 0 rgba(0,0,0,.5);display:block}
+    h1{font-size:54px;line-height:1;margin:20px 0 6px;font-weight:900;letter-spacing:-.02em}
+    .eyebrow{color:var(--amber);font-size:14px}
+    .tagline{font-size:20px;line-height:1.5;margin:14px 0 24px;max-width:26em;color:var(--dim);font-weight:600}
+    .badge{display:inline-block;background:var(--action);color:#2a1602;padding:13px 24px;text-decoration:none;font-weight:900;border:3px solid #ffd9a0;box-shadow:5px 5px 0 rgba(0,0,0,.5)}
+    .badge small{display:block;font-weight:700;font-size:11px;opacity:.8}
+    .badge:active{transform:translate(3px,3px);box-shadow:2px 2px 0 rgba(0,0,0,.5)}
+
+    /* 首屏的小示範：同一題，常見的答案只沉一點，冷門的一路往下 */
+    .tank{position:relative;height:380px;border:3px solid var(--rim);box-shadow:6px 6px 0 rgba(0,0,0,.5);overflow:hidden;background:var(--sea0);transition:background 1.2s}
+    .tank .hud{display:flex;justify-content:space-between;padding:12px 14px;font-size:12px;color:var(--dim)}
+    .tank .hud b{display:block;font-size:24px;color:var(--ink);letter-spacing:0;font-family:ui-rounded,"SF Pro Rounded",-apple-system,sans-serif}
+    .tank .q{text-align:center;font-weight:900;font-size:24px;padding:6px 14px;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
+    .tank .tier{position:absolute;right:14px;top:126px;font-size:13px;padding:3px 9px;color:var(--panel);opacity:0;transition:opacity .3s}
+    .tank .fish{position:absolute;left:38px;top:160px;width:96px;transition:top 1.2s cubic-bezier(.3,.8,.3,1),transform 1.2s}
+    .tank .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px;background:rgba(4,24,28,.8)}
+    .tank .box{flex:1;height:44px;background:var(--panel);border:3px solid var(--rim);padding:0 12px;display:flex;align-items:center;font-weight:800;font-size:19px}
+    .tank .go{width:78px;height:44px;background:var(--action);border:3px solid #ffd9a0;color:#2a1602;display:flex;align-items:center;justify-content:center;font-size:13px}
+    .note{font-size:14px;color:var(--faint);text-align:center;margin-top:12px}
+
+    section{padding:38px 0;border-top:3px solid var(--rimdim)}
+    h2{font-size:30px;margin:0 0 16px;font-weight:900}
+    h3{font-size:18px;margin:22px 0 6px}
+    p{margin:8px 0}
+    .muted{color:var(--dim)}
+    .ladder{display:grid;gap:6px;max-width:520px}
+    .rung{display:flex;justify-content:space-between;padding:9px 14px;border:2px solid;font-size:14px}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:8px}
+    .feat{background:var(--panel);border:3px solid var(--rimdim);padding:16px 18px;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+    .feat b{display:block;margin-bottom:4px;font-size:17px;color:var(--amber)}
+    .feat p{margin:0;color:var(--dim);font-size:15.5px;line-height:1.55}
+    .privacy p,.privacy li{font-size:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    footer{padding:30px 0 56px;color:var(--faint);font-size:14.5px;text-align:center;border-top:3px solid var(--rimdim)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div>
+        <img class="icon" src="icon.png" alt="Rare Catch app icon" width="92" height="92">
+        <h1>Rare Catch</h1>
+        <div class="px eyebrow">Daily trivia dive</div>
+        <p class="tagline">Every question has dozens of right answers. Say what everyone says and you barely sink. Say the one almost nobody thinks of and you dive to the trench floor.</p>
+        <a class="badge" href="https://apps.apple.com/app/id6839933311"><small>Download on the</small>App Store</a>
+      </div>
+      <div aria-hidden="true">
+        <div class="tank" id="tank">
+          <div class="hud px"><span>Depth<b id="depth">0m</b></span><span style="text-align:right">Score<b id="score" style="color:var(--amber)">0</b></span></div>
+          <div class="q">Name a fruit</div>
+          <div class="tier px" id="tier"></div>
+          <svg class="fish" id="fish" viewBox="0 0 18 11" shape-rendering="crispEdges"></svg>
+          <div class="bar"><div class="box" id="box"></div><div class="go px">Dive</div></div>
+        </div>
+        <p class="note">Same question. A rarer answer goes deeper.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Seven questions a day</h2>
+      <p class="muted">Everyone gets the same seven. You have 25 seconds for each, and you can keep trying until something lands. Every answer in the bank sits on one of five levels. Each point is ten metres.</p>
+      <div class="ladder px" style="margin-top:16px">
+        <div class="rung" style="border-color:var(--t4);color:var(--t4)"><span>Prize Catch</span><span>100</span></div>
+        <div class="rung" style="border-color:var(--t3);color:var(--t3)"><span>Deep Cut</span><span>85</span></div>
+        <div class="rung" style="border-color:var(--t2);color:var(--t2)"><span>Rare</span><span>60</span></div>
+        <div class="rung" style="border-color:var(--t1);color:var(--t1)"><span>Schooler</span><span>30</span></div>
+        <div class="rung" style="border-color:var(--t0);color:var(--t0)"><span>Plankton</span><span>10</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why Rare Catch</h2>
+      <div class="features">
+        <div class="feat"><b>Keep trying</b><p>A wrong guess does not end the round. If you are one letter off, the game asks what you meant instead of rejecting you.</p></div>
+        <div class="feat"><b>Out of time? Take a hint</b><p>When the clock runs out you can open a hint for 15 more seconds. It costs a slice of that answer's score, so it is always your call.</p></div>
+        <div class="feat"><b>See every answer</b><p>After each question, open THE CATCH to read the full answer list, level by level, with a search box. No more wondering why yours did not land.</p></div>
+        <div class="feat"><b>Free dive</b><p>Want more than seven? Free dive serves one question after another on three lamps of air. It is free, as often as you like.</p></div>
+        <div class="feat"><b>A sea that changes</b><p>Seven zones from the sunlit shallows to the trench, five creatures to meet, and fourteen badges for your logbook.</p></div>
+        <div class="feat"><b>Past dives</b><p>Missed a day? The last three days are always open, and older days open with one short ad each.</p></div>
+      </div>
+      <p class="muted" style="margin-top:16px">Rare Catch is free to play with ads between dives. One optional purchase removes every ad, opens every past dive, makes hints free and adds a weekly streak freeze. It is a one time purchase, not a subscription.</p>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="muted">Effective from November 27, 2026.</p>
+      <p>Rare Catch ("the app") is developed and published by the developer listed on its App Store page. This policy explains what information the app handles and how.</p>
+
+      <h3>No account, local first</h3>
+      <p>The app needs no account and no sign in. Your results, streaks, badges and settings are stored on your device. We do not run a server that receives them, and the answers you type are never uploaded.</p>
+
+      <h3>Question updates</h3>
+      <p>The app downloads the day's questions and answer lists from this website so that corrections reach you without an app update. This is a plain file download. It sends nothing about you beyond what any web request includes, such as your IP address, and we do not log or analyse those requests.</p>
+
+      <h3>Advertising</h3>
+      <p>The free version shows ads served by Google AdMob. The first time you open the app, after the short tutorial, it asks for the iOS tracking permission. If you allow it, AdMob may use your device's advertising identifier to show more relevant ads. If you decline, you still see ads but they are not based on tracking. You can change your answer at any time in iOS Settings under Privacy and Tracking. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for how Google handles this data. Buying the one time purchase removes all advertising from the app.</p>
+
+      <h3>Analytics</h3>
+      <p>We use Google Firebase Analytics to collect anonymous usage data, for example how many dives are started and finished, which questions are skipped, and whether the purchase screen was opened. This helps us improve the game and fix weak questions. It is not linked to your name, email or any account, and we do not use it to identify you.</p>
+
+      <h3>Answer reports</h3>
+      <p>If you tap the report link after an answer is rejected, the app opens your own mail app with a draft that contains the question and the answer you typed. Nothing is sent unless you press send.</p>
+
+      <h3>Purchases</h3>
+      <p>The in app purchase is processed entirely by Apple. We never see or store your payment details.</p>
+
+      <h3>Notifications</h3>
+      <p>The daily reminder is optional and off by default. It is scheduled on your device and does not use a server.</p>
+
+      <h3>Children</h3>
+      <p>The app is a general audience game and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h3>Changes and contact</h3>
+      <p>If this policy changes, the updated version will be posted on this page with a new date. Questions? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Think an answer should have counted, found a bug, or have an idea for a question? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>. Telling us the dive number and the question helps a lot.</p>
+    </section>
+
+    <footer>
+      <a href="https://apps.apple.com/app/id6839933311">Rare Catch on the App Store</a> · <a href="/">All our apps</a>
+    </footer>
+  </div>
+
+  <script>
+    // 小示範：同一題先打一個大家都會說的（只沉一點），再打一個冷門的（衝到底），輪流播。
+    const ROWS = ["......yyy.........", ".......d..........", ".......d..........", "...ccccccccccc.dd.", "..cckkccccccccddd.", "..cckkccccccccdd..", ".cccccccccccccddd.", "..cppppppcccccdd..", "..ccccccccccccddd.", "...ccccccccccc.dd.", "......dd.........."];
+    const fish = document.getElementById("fish"), tank = document.getElementById("tank"), box = document.getElementById("box"),
+          depth = document.getElementById("depth"), score = document.getElementById("score"), tier = document.getElementById("tier");
+    function paint(c) {
+      const pal = { c, d: c + "99", k: "#04181c", p: "#04181c", y: "#ffe08a" };
+      fish.innerHTML = ROWS.map((r, y) => [...r].map((ch, x) => ch === "." ? "" : `<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${pal[ch]}"/>`).join("")).join("");
+    }
+    const plays = [{ word: "apple", pts: 10, name: "Plankton", color: "#a8c8dc", top: 172, sea: "#0e3438" },
+                   { word: "durian", pts: 100, name: "Prize Catch", color: "#ffe08a", top: 250, sea: "#05121b" }];
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let k = 0;
+    function count(el, to, suffix) {
+      const t0 = performance.now();
+      (function step(t) { const p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US") + suffix; if (p < 1) requestAnimationFrame(step); })(t0);
+    }
+    function play() {
+      const r = plays[k++ % plays.length];
+      paint("#c792ea"); fish.style.top = "160px"; fish.style.transform = "rotate(8deg)"; tank.style.background = "#0e3438";
+      box.textContent = ""; tier.style.opacity = 0; depth.textContent = "0m"; score.textContent = "0";
+      [...r.word].forEach((ch, i) => setTimeout(() => { box.textContent += ch; }, 700 + i * (still ? 0 : 130)));
+      const landed = 700 + r.word.length * 130 + 400;
+      setTimeout(() => {
+        paint(r.color); fish.style.top = r.top + "px"; fish.style.transform = "rotate(22deg)"; tank.style.background = r.sea;
+        tier.textContent = r.name + " +" + r.pts; tier.style.background = r.color; tier.style.opacity = 1;
+        count(depth, r.pts * 10, "m"); count(score, r.pts, "");
+      }, landed);
+      setTimeout(play, landed + 3200);
+    }
+    play();
+  </script>
+</body>
+</html>
