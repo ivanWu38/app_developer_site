@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Middle Word. Daily Guess Game for iPhone and iPad</title>
+  <meta name="description" content="Middle Word is a daily word guessing game. Two words are shown and one hides between them in A to Z order. You get ten guesses, and every guess tells you how far off you are and which way to go.">
+  <link rel="canonical" href="https://ikuheikure.xyz/apps/middle-word/">
+  <style>
+    :root{
+      --paper:#F6EFE2; --card:#FFFBF3; --ink:#33281E; --muted:#6B5A44; --line:rgba(51,40,30,.18);
+      --red:#DD5530; --red-deep:#B23E1C; --redsoft:#F6DCCF; --gold:#F2C95F; --wood:#B98A2A; --chip:#EADFCB; --green:#2F7D5B;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--paper);color:var(--ink);
+      font:17px/1.7 "Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .serif{font-family:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif}
+    .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+    a{color:var(--red-deep)}
+    .caps{font-weight:700;font-size:13px;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+    header{padding:56px 0 44px;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:center}
+    @media (max-width:780px){header{grid-template-columns:1fr;padding-top:36px}}
+    .icon{width:88px;height:88px;border-radius:20px;box-shadow:0 10px 26px rgba(90,30,10,.3)}
+    h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:56px;line-height:1;margin:18px 0 8px;font-weight:700;letter-spacing:-.02em}
+    .tagline{font-size:20px;line-height:1.5;margin:14px 0 24px;max-width:25em}
+    .badge{display:inline-block;background:var(--red);color:#fff;border-radius:14px;padding:11px 24px;box-shadow:0 4px 0 #A93C1C;
+      text-decoration:none;font-weight:700;font-size:17px;line-height:1.2}
+    .badge small{display:block;font-weight:500;font-size:11px;opacity:.9}
+    .badge:active{transform:translateY(3px);box-shadow:0 1px 0 #A93C1C}
+
+    /* 首屏的小動畫：猜一個字，字飛去夾緊，木尺放大 */
+    .demo{background:var(--card);border-radius:22px;padding:20px 18px 16px;box-shadow:0 4px 0 #DCCFB6,0 18px 40px rgba(60,40,10,.14)}
+    .board{display:flex;gap:14px;align-items:stretch}
+    .rwrap{width:30px;flex:none;position:relative}
+    .ruler{position:absolute;inset:0;border-radius:7px;border:1.5px solid var(--wood);overflow:hidden;
+      background:repeating-linear-gradient(91deg,rgba(185,138,42,.16) 0 2px,transparent 2px 8px),linear-gradient(90deg,#F8DA7E,#EABD4C 70%,#DCAE40);box-shadow:3px 4px 0 rgba(0,0,0,.12)}
+    .ticks{position:absolute;inset:0;background:
+      repeating-linear-gradient(to bottom,var(--wood) 0 var(--t),transparent var(--t) var(--g)) right/38% 100% no-repeat,
+      repeating-linear-gradient(to bottom,var(--wood) 0 calc(var(--t) + 1px),transparent calc(var(--t) + 1px) calc(var(--g)*5)) right/68% 100% no-repeat}
+    .ticks.zoom{transition:transform .85s cubic-bezier(.6,0,.2,1)}
+    .ticks.fade{animation:tf .35s}
+    @keyframes tf{from{opacity:.25}}
+    .cut{position:absolute;left:0;right:0;background:rgba(51,40,30,.45);opacity:0;transition:opacity .3s}
+    .ring{position:absolute;right:-7px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3.5px solid var(--red)}
+    .ring.a{top:16px}.ring.b{bottom:16px}
+    .three{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+    .w{font-size:34px;line-height:1;height:46px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+    .w .t,.typed .t{display:inline-block}
+    .w.out .t,.w.out .pill{transition:transform .4s ease-in,opacity .4s;opacity:0}
+    .w.out.up .t,.w.out.up .pill{transform:translateY(-28px) scale(.4)}
+    .w.out.dn .t,.w.out.dn .pill{transform:translateY(28px) scale(.4)}
+    .pill{font-weight:700;font-size:13px;padding:3px 9px;border-radius:99px;background:var(--chip);white-space:nowrap;transition:background .4s,color .4s}
+    .pill.hot{background:var(--red);color:#fff}
+    .pill.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+    @keyframes pop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+    .slot{width:100%;margin:14px 0;padding:12px 0 10px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);text-align:center}
+    .typed{font-size:42px;line-height:1.1;height:48px;white-space:nowrap}
+    .typed .t.fly{transition:transform .45s cubic-bezier(.5,0,.2,1)}
+    .typed.win .t{color:var(--green)}
+    .caret{display:inline-block;width:3px;height:.85em;background:var(--red);vertical-align:-.08em;margin-left:2px;border-radius:2px}
+    .leftp{display:inline-block;font-weight:600;font-size:13px;color:var(--red);background:var(--redsoft);padding:4px 11px;border-radius:99px;margin-top:6px;transition:all .3s}
+    .leftp.win{background:var(--green);color:#fff}
+    .note{font-size:14px;color:var(--muted);text-align:center;margin-top:10px}
+
+    section{padding:38px 0;border-top:1px solid var(--line)}
+    h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:31px;margin:0 0 16px;font-weight:700;letter-spacing:-.01em}
+    h3{font-size:18px;margin:22px 0 6px}
+    p{margin:8px 0}
+    .muted{color:var(--muted)}
+    .rules li{margin:6px 0}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+    .feat{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 3px 0 #DCCFB6}
+    .feat b{display:block;margin-bottom:4px;font-size:17px}
+    .feat p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+    .privacy p,.privacy li{font-size:16px}
+    footer{padding:30px 0 56px;color:var(--muted);font-size:14.5px;text-align:center;border-top:1px solid var(--line)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div>
+        <img class="icon" src="icon.png" alt="Middle Word app icon" width="88" height="88">
+        <h1>Middle Word</h1>
+        <div class="caps">Daily guess game</div>
+        <p class="tagline">Two words. One hides between them in A to Z order, like in a dictionary. You get ten guesses, and every guess tells you how far off you are and which way to go.</p>
+        <a class="badge" href="https://apps.apple.com/app/id6845335569"><small>Download on the</small>App Store</a>
+      </div>
+      <div aria-hidden="true">
+        <div class="demo">
+          <div class="board">
+            <div class="rwrap"><div class="ruler"><div class="ticks" id="ticks"><div class="cut" id="cut"></div></div></div><div class="ring a"></div><div class="ring b"></div></div>
+            <div class="three">
+              <div class="w serif" id="top"><span class="t"></span><span class="pill"></span></div>
+              <div class="slot"><div class="typed serif" id="typed"></div><span class="leftp" id="left"></span></div>
+              <div class="w serif" id="bot"><span class="t"></span><span class="pill"></span></div>
+            </div>
+          </div>
+        </div>
+        <p class="note">Each guess closes the gap and the ruler zooms in.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>How it works</h2>
+      <ul class="rules">
+        <li><b>Two words frame the puzzle.</b> The answer sits somewhere between them in A to Z order. Meaning does not matter, only spelling.</li>
+        <li><b>Type any real word that fits between them.</b> It slides into place above or below, and the gap closes.</li>
+        <li><b>Every guess gives you a number and an arrow.</b> The number is how many dictionary words separate your guess from the answer. The arrow says which way to go.</li>
+        <li><b>The wooden ruler zooms in</b> as the gap shrinks, so you can see how close you are getting.</li>
+        <li><b>Mistakes are free.</b> Words that are not real, repeats, and words outside the gap never cost a guess, and the game tells you why.</li>
+        <li><b>Ten guesses.</b> If you run out, the answer is always shown.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Why Middle Word</h2>
+      <div class="features">
+        <div class="feat"><b>A new word every day</b><p>A fresh puzzle arrives at midnight in your own time zone. Missed a few days? Catch up in Back issues.</p></div>
+        <div class="feat"><b>A keyboard that helps</b><p>Letters that would take your word out of the gap fade as you type. Prefer a plain keyboard? Turn it off in Settings.</p></div>
+        <div class="feat"><b>Hints when you are stuck</b><p>Each hint reveals one more letter from the start of the word. Up to three per puzzle.</p></div>
+        <div class="feat"><b>Unlimited practice</b><p>Play as many extra rounds as you like, with shorter or longer gaps. Practice never touches your daily streak.</p></div>
+        <div class="feat"><b>Share without spoilers</b><p>Your result becomes a funnel that shows how fast you closed in, not what the word was.</p></div>
+        <div class="feat"><b>Streaks and 20 stamps</b><p>Full stats, a daily streak, 20 stamps to collect, light and dark themes, and a tap to look up what the word means.</p></div>
+      </div>
+      <p class="muted" style="margin-top:16px">Middle Word is free to play with ads. One optional purchase removes every ad, opens every back issue, makes hints ad free and unlocks the longest practice rounds. It is not a subscription.</p>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="muted">Effective from December 10, 2026.</p>
+      <p>Middle Word ("the app") is developed and published by the developer listed on its App Store page. This policy explains what information the app handles and how.</p>
+
+      <h3>No account, local first</h3>
+      <p>The app needs no account and no sign in. Your game progress, statistics, streaks, stamps and settings are stored on your device. We do not run a server that receives them.</p>
+
+      <h3>Advertising</h3>
+      <p>The free version shows ads served by Google AdMob. The first time you open the app, after the short tutorial, it asks for the iOS tracking permission. If you allow it, AdMob may use your device's advertising identifier to show more relevant ads. If you decline, you still see ads but they are not based on tracking. You can change your answer at any time in iOS Settings under Privacy and Tracking. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for how Google handles this data. Buying Middle Word Pro removes all advertising from the app.</p>
+
+      <h3>Analytics</h3>
+      <p>We use Google Firebase Analytics to collect anonymous usage data, for example how many puzzles are started and finished, how many guesses they take, whether hints are used, and whether the purchase screen was opened. This helps us improve the game. It is not linked to your name, email or any account, and we do not use it to identify you. The words you type are not collected.</p>
+
+      <h3>Purchases</h3>
+      <p>The in app purchase is processed entirely by Apple. We never see or store your payment details.</p>
+
+      <h3>Notifications</h3>
+      <p>The daily reminder is optional and off by default. It is scheduled on your device and does not use a server.</p>
+
+      <h3>Children</h3>
+      <p>The app is a general audience word game and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h3>Where the words come from</h3>
+      <p>The word list is built from the public domain ENABLE word list, with our own additions and our own selection of everyday answer words. Word meanings are shown by the dictionary built into iOS.</p>
+
+      <h3>Changes and contact</h3>
+      <p>If this policy changes, the updated version will be posted on this page with a new date. Questions? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Found a word that should count, a word that should not, or a bug? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>. Screenshots always help.</p>
+    </section>
+
+    <footer>
+      <a href="https://apps.apple.com/app/id6845335569">Middle Word on the App Store</a> · <a href="/">All our apps</a>
+    </footer>
+  </div>
+
+  <script>
+    // 小動畫：一局從開局猜到猜中，然後重播。
+    const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+    const START = { top: ["harbor", 2140], bot: ["lemon", 3310] };
+    const G = [["island", "top", 612], ["kitten", "bot", 398], ["jungle", "top", 96], ["kettle", "bot", 41], ["kayak", "top", 9], ["keen", "win", 0]];
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let st;
+    const fmt = n => n.toLocaleString("en-US");
+    const range = () => st.top[1] + st.bot[1] - 1;
+    const leftText = r => r > 1000 ? "it’s in here" : `only ${fmt(r)} word${r === 1 ? "" : "s"} left`;
+    function look(r) { return r > 3000 ? [5, 1.2] : r > 600 ? [8, 1.5] : r > 120 ? [12, 2] : r > 30 ? [18, 2.5] : [26, 3]; }
+    function setTicks(r) { const [g, t] = look(r); $("ticks").style.setProperty("--g", g + "px"); $("ticks").style.setProperty("--t", t + "px"); }
+    function setW(k) {
+      const e = $(k); e.querySelector(".t").textContent = st[k][0];
+      e.querySelector(".pill").textContent = fmt(st[k][1]) + (k === "top" ? " ↓" : " ↑");
+    }
+    function empty() { $("typed").className = "typed serif"; $("typed").innerHTML = '<span class="caret"></span>'; }
+    function reset() {
+      st = { top: [...START.top], bot: [...START.bot], i: 0 };
+      setW("top"); setW("bot"); empty(); setTicks(range());
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("hot"));
+      $("left").className = "leftp"; $("left").textContent = leftText(range());
+    }
+    async function step() {
+      const [word, dir, gap] = G[st.i];
+      const ty = $("typed"); ty.innerHTML = '<span class="t"></span><span class="caret"></span>'; const t = ty.querySelector(".t");
+      for (const c of word) { t.textContent += c; await sleep(110); }
+      await sleep(450);
+      if (dir === "win") {
+        ty.querySelector(".caret").remove(); ty.classList.add("win");
+        document.querySelectorAll(".pill").forEach(p => p.classList.remove("hot"));
+        $("left").classList.add("win"); $("left").textContent = `Got it in ${st.i + 1}`; st.i++; return;
+      }
+      const old = range(), side = $(dir); st[dir] = [word, gap]; const now = range();
+      const f = Math.min(.72, Math.max(.25, 1 - now / old)), cut = $("cut"), tk = $("ticks");
+      cut.style.top = dir === "top" ? "0" : ""; cut.style.bottom = dir === "top" ? "" : "0"; cut.style.height = f * 100 + "%"; cut.style.opacity = 1;
+      if (!still) {
+        side.classList.add("out", dir === "top" ? "up" : "dn");
+        const a = t.getBoundingClientRect(), b = side.querySelector(".t").getBoundingClientRect();
+        ty.querySelector(".caret").style.display = "none"; t.classList.add("fly");
+        t.style.transform = `translate(${(b.left + b.width / 2) - (a.left + a.width / 2)}px,${(b.top + b.height / 2) - (a.top + a.height / 2)}px) scale(.81)`;
+        await sleep(460);
+        side.classList.remove("out", "up", "dn");
+      }
+      setW(dir);
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("hot"));
+      const p = side.querySelector(".pill"); p.classList.add("hot", "pop"); setTimeout(() => p.classList.remove("pop"), 500);
+      empty(); await sleep(200);
+      if (!still) { tk.style.transformOrigin = dir === "top" ? "bottom" : "top"; tk.classList.add("zoom"); tk.style.transform = `scaleY(${1 / (1 - f)})`; await sleep(880); }
+      tk.classList.remove("zoom"); tk.style.transform = ""; setTicks(now); cut.style.opacity = 0; cut.style.height = "0";
+      tk.classList.add("fade"); setTimeout(() => tk.classList.remove("fade"), 400);
+      $("left").textContent = leftText(now); st.i++;
+    }
+    (async function loop() {
+      for (;;) { reset(); await sleep(1100); while (st.i < G.length) { await step(); await sleep(800); } await sleep(2600); }
+    })();
+  </script>
+</body>
+</html>
