@@ -108,7 +108,7 @@
       <ul class="rules">
         <li><b>Two words frame the puzzle.</b> The answer sits somewhere between them in A to Z order. Meaning does not matter, only spelling.</li>
         <li><b>Type any real word that fits between them.</b> It slides into place above or below, and the gap closes.</li>
-        <li><b>Every guess gives you a number and an arrow.</b> The number is how many dictionary words separate your guess from the answer. The arrow says which way to go.</li>
+        <li><b>Every guess gives you a number and an arrow.</b> The number is how many common words separate your guess from the answer. The arrow says which way to go.</li>
         <li><b>The wooden ruler zooms in</b> as the gap shrinks, so you can see how close you are getting.</li>
         <li><b>Mistakes are free.</b> Words that are not real, repeats, and words outside the gap never cost a guess, and the game tells you why.</li>
         <li><b>Ten guesses.</b> If you run out, the answer is always shown.</li>
@@ -171,14 +171,14 @@
   <script>
     // 小動畫：一局從開局猜到猜中，然後重播。
     const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
-    const START = { top: ["harbor", 2140], bot: ["lemon", 3310] };
-    const G = [["island", "top", 612], ["kitten", "bot", 398], ["jungle", "top", 96], ["kettle", "bot", 41], ["kayak", "top", 9], ["keen", "win", 0]];
+    const START = { top: ["harbor", 214], bot: ["lemon", 131] };
+    const G = [["island", "top", 61], ["kitten", "bot", 40], ["jungle", "top", 19], ["kettle", "bot", 8], ["kayak", "top", 3], ["keen", "win", 0]];
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let st;
     const fmt = n => n.toLocaleString("en-US");
     const range = () => st.top[1] + st.bot[1] - 1;
     const leftText = r => r > 1000 ? "it’s in here" : `only ${fmt(r)} word${r === 1 ? "" : "s"} left`;
-    function look(r) { return r > 3000 ? [5, 1.2] : r > 600 ? [8, 1.5] : r > 120 ? [12, 2] : r > 30 ? [18, 2.5] : [26, 3]; }
+    function look(r) { return r > 250 ? [5, 1.2] : r > 90 ? [8, 1.5] : r > 40 ? [12, 2] : r > 15 ? [18, 2.5] : [26, 3]; }
     function setTicks(r) { const [g, t] = look(r); $("ticks").style.setProperty("--g", g + "px"); $("ticks").style.setProperty("--t", t + "px"); }
     function setW(k) {
       const e = $(k); e.querySelector(".t").textContent = st[k][0];
