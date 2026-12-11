@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat Sudoku. Logic Puzzle Game for iPhone and iPad</title>
+  <meta name="description" content="Cat Sudoku is a logic puzzle game. Place one cat in every row, every column and every room, and never let two cats touch. 600 levels, a new puzzle every day and 24 cats to bring home.">
+  <link rel="canonical" href="https://ikuheikure.xyz/apps/cat-sudoku/">
+  <style>
+    :root{--paper:#f2ead8;--ink:#141414;--coral:#ef5b3f;--lagoon:#1f9e89;--mustard:#f2b632;--sand:#dccfae;--blush:#f4b9a7;--muted:#5a5446}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--paper);color:var(--ink);
+      font:17px/1.65 Futura,"Avenir Next","Century Gothic",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+    a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+    .caps{font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+
+    header{padding:52px 0 46px;display:grid;grid-template-columns:1fr 330px;gap:44px;align-items:center}
+    @media (max-width:780px){header{grid-template-columns:1fr;padding-top:34px}}
+    .icon{width:88px;height:88px;border:3px solid var(--ink);display:block}
+    h1{font-size:74px;line-height:.9;margin:22px 0 14px;font-weight:800;letter-spacing:-.03em;text-transform:uppercase}
+    @media (max-width:420px){h1{font-size:58px}}
+    .tag{display:inline-block;background:var(--ink);color:var(--paper);padding:5px 10px}
+    .tagline{font-size:20px;line-height:1.5;margin:18px 0 26px;max-width:24em}
+    .badge{display:inline-block;background:var(--coral);color:var(--ink);border:3px solid var(--ink);padding:10px 24px;box-shadow:6px 6px 0 var(--ink);
+      text-decoration:none;font-weight:800;font-size:18px;line-height:1.2;text-transform:uppercase;letter-spacing:.04em}
+    .badge small{display:block;font-weight:600;font-size:11px;letter-spacing:.12em}
+    .badge:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+
+    /* 首屏的小動畫：一隻一隻放貓，被排除的格子自動打叉 */
+    .board{display:grid;grid-template-columns:repeat(5,1fr);border:4px solid var(--ink);background:var(--ink);box-shadow:10px 10px 0 var(--ink)}
+    .c{aspect-ratio:1;position:relative;border:1px solid rgba(20,20,20,.28);display:flex;align-items:center;justify-content:center}
+    .c.t{border-top:4px solid var(--ink)}.c.l{border-left:4px solid var(--ink)}
+    .r0{background:var(--coral)}.r1{background:var(--mustard)}.r2{background:var(--lagoon)}.r3{background:var(--sand)}.r4{background:var(--blush)}
+    .r1{background-image:repeating-linear-gradient(45deg,rgba(20,20,20,.13) 0 2px,transparent 2px 9px)}
+    .r2{background-image:radial-gradient(rgba(20,20,20,.2) 1.6px,transparent 1.8px);background-size:10px 10px}
+    .r3{background-image:repeating-linear-gradient(0deg,rgba(20,20,20,.12) 0 2px,transparent 2px 8px)}
+    .c svg{width:78%;height:78%;transform:scale(0);transition:transform .32s cubic-bezier(.3,1.7,.5,1)}
+    .c.cat svg{transform:scale(1)}
+    .c i{position:absolute;font-style:normal;font-weight:800;font-size:20px;opacity:0;transition:opacity .25s}
+    .c.x i{opacity:.55}
+    .note{font-size:14px;color:var(--muted);text-align:center;margin-top:22px}
+
+    section{padding:40px 0;border-top:4px solid var(--ink)}
+    h2{font-size:34px;line-height:1;margin:0 0 18px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+    h3{font-size:17px;margin:24px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+    p{margin:8px 0}
+    .muted{color:var(--muted)}
+    .rules li{margin:7px 0}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:8px}
+    .feat{border:3px solid var(--ink);padding:16px 18px;background:var(--paper)}
+    .feat:nth-child(3n+1){box-shadow:5px 5px 0 var(--coral)}.feat:nth-child(3n+2){box-shadow:5px 5px 0 var(--lagoon)}.feat:nth-child(3n){box-shadow:5px 5px 0 var(--mustard)}
+    .feat b{display:block;margin-bottom:4px;font-size:17px;text-transform:uppercase;letter-spacing:.03em}
+    .feat p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+    .privacy p,.privacy li{font-size:16px}
+    footer{padding:28px 0 56px;font-size:14.5px;text-align:center;border-top:4px solid var(--ink)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div>
+        <img class="icon" src="icon.png" alt="Cat Sudoku app icon" width="88" height="88">
+        <h1>Cat<br>Sudoku</h1>
+        <div class="caps"><span class="tag">Logic puzzle game</span></div>
+        <p class="tagline">One cat in every row. One in every column. One in every room. And no two cats may touch, not even at the corners.</p>
+        <a class="badge" href="https://apps.apple.com/app/id6845335988"><small>Download on the</small>App Store</a>
+      </div>
+      <div aria-hidden="true">
+        <div class="board" id="board"></div>
+        <p class="note">Seat a cat and the spots it rules out are crossed off for you.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>How it works</h2>
+      <ul class="rules">
+        <li><b>The board is split into colored rooms.</b> A 6x6 board has six rooms, an 8x8 board has eight.</li>
+        <li><b>Every row, every column and every room gets exactly one cat.</b></li>
+        <li><b>Cats like their space.</b> Two cats can never sit next to each other, and corners count.</li>
+        <li><b>Tap once for an X, tap again for a cat.</b> Drag across the board to mark a whole line.</li>
+        <li><b>When a cat sits down,</b> every spot it rules out is crossed off automatically.</li>
+        <li><b>Every puzzle has one solution</b> and can be solved by reasoning alone. You never have to guess.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Why Cat Sudoku</h2>
+      <div class="features">
+        <div class="feat"><b>600 levels</b><p>From small 5x5 boards to wide 10x10 ones. The first level of every chapter is open, so you can jump to a bigger challenge whenever you like.</p></div>
+        <div class="feat"><b>A new puzzle every day</b><p>The daily puzzle changes size through the week, small on Monday and largest on Sunday. Keep your streak going.</p></div>
+        <div class="feat"><b>Hints that teach</b><p>A hint first tells you where to look, then names the trick, and only then shows the move.</p></div>
+        <div class="feat"><b>Six trick cards</b><p>Short cards explain the ideas that crack the harder boards, each with a small puzzle to try.</p></div>
+        <div class="feat"><b>24 cats to bring home</b><p>Clearing levels, keeping streaks and solving without mistakes bring new cats to your wall. Pick a favorite to sit on your boards.</p></div>
+        <div class="feat"><b>Play your way</b><p>Endless mode at the size you like, light and dark themes, an optional timer and an optional three lives mode. Puzzles are stored on your device.</p></div>
+      </div>
+      <p class="muted" style="margin-top:20px">Cat Sudoku is free to play with ads. One optional purchase removes them, opens hints without watching ads, unlocks every past daily puzzle, and adds the 9x9 and 10x10 Endless boards and three extra color palettes. It is not a subscription.</p>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="muted">Effective from December 11, 2026.</p>
+      <p>Cat Sudoku ("the app") is developed and published by the developer listed on its App Store page. This policy explains what information the app handles and how.</p>
+
+      <h3>No account, local first</h3>
+      <p>The app needs no account and no sign in. Your progress, statistics, streaks, cats and settings are stored on your device. We do not run a server that receives them.</p>
+
+      <h3>Advertising</h3>
+      <p>The free version shows ads served by Google AdMob. The first time you open the app, after the short tutorial, it asks for the iOS tracking permission. If you allow it, AdMob may use your device's advertising identifier to show more relevant ads. If you decline, you still see ads but they are not based on tracking. You can change your answer at any time in iOS Settings under Privacy and Tracking. To serve and measure ads, AdMob may also process your approximate location derived from your IP address, how you interact with ads, and diagnostic data. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for how Google handles this data. Buying Cat Sudoku Pro removes all advertising from the app.</p>
+
+      <h3>Analytics</h3>
+      <p>We use Google Firebase Analytics to collect anonymous usage data, for example how many puzzles are started and finished, how long they take, whether hints are used, and whether the purchase screen was opened. This helps us improve the game. It is not linked to your name, email or any account, and we do not use it to identify you.</p>
+
+      <h3>Purchases</h3>
+      <p>The in app purchase is processed entirely by Apple. We never see or store your payment details.</p>
+
+      <h3>Notifications</h3>
+      <p>The daily reminder is optional and off by default. It is scheduled on your device and does not use a server.</p>
+
+      <h3>Children</h3>
+      <p>The app is a general audience puzzle game and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h3>Changes and contact</h3>
+      <p>If this policy changes, the updated version will be posted on this page with a new date. Questions? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Found a bug, a puzzle that looks wrong, or have an idea? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>. Screenshots always help.</p>
+    </section>
+
+    <footer>
+      <a href="https://apps.apple.com/app/id6845335988">Cat Sudoku on the App Store</a> · <a href="/">All our apps</a>
+    </footer>
+  </div>
+
+  <script>
+    // 小動畫：5×5 一隻一隻放貓，同行同列與相鄰的空格打叉，放完重播。
+    const ROOMS = ["00112","01122","03322","33442","34444"], CATS = [[0,0],[2,4],[4,3],[1,2],[3,1]];
+    const CAT = '<svg viewBox="0 0 40 40"><path d="M6 15 L8 3 L17 10 Q20 9 23 10 L32 3 L34 15 Q37 22 34 29 Q29 37 20 37 Q11 37 6 29 Q3 22 6 15Z" fill="#141414"/><ellipse cx="13.5" cy="21" rx="4.6" ry="5.4" fill="#f2ead8"/><ellipse cx="26.5" cy="21" rx="4.6" ry="5.4" fill="#f2ead8"/><ellipse cx="13.5" cy="21.5" rx="1.7" ry="4" fill="#141414"/><ellipse cx="26.5" cy="21.5" rx="1.7" ry="4" fill="#141414"/></svg>';
+    const board = document.getElementById("board"), cell = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+    for (let r = 0; r < 5; r++) { cell.push([]); for (let c = 0; c < 5; c++) {
+      const d = document.createElement("div"), k = ROOMS[r][c];
+      d.className = "c r" + k + (r && ROOMS[r-1][c] !== k ? " t" : "") + (c && ROOMS[r][c-1] !== k ? " l" : "");
+      d.innerHTML = CAT + "<i>✕</i>"; board.appendChild(d); cell[r].push(d);
+    } }
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function seat(r, c) {
+      cell[r][c].classList.remove("x"); cell[r][c].classList.add("cat");
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {
+        const hit = i === r || j === c || ROOMS[i][j] === ROOMS[r][c] || (Math.abs(i - r) <= 1 && Math.abs(j - c) <= 1);
+        if (hit && !cell[i][j].classList.contains("cat")) cell[i][j].classList.add("x");
+      }
+    }
+    (async function loop() {
+      if (still) { CATS.forEach(([r, c]) => seat(r, c)); return; }
+      for (;;) {
+        cell.flat().forEach(d => d.classList.remove("cat", "x")); await sleep(900);
+        for (const [r, c] of CATS) { seat(r, c); await sleep(1100); }
+        await sleep(2600);
+      }
+    })();
+  </script>
+</body>
+</html>
