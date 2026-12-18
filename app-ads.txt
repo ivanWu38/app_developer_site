@@ -3,6 +3,8 @@ google.com, pub-5654617376526903, DIRECT, f08c47fec0942fa0
 
 # Liftoff Monetize / Vungle (from publisher.vungle.com Add Application validation, 2026-09-04)
 vungle.com, 6a9a96eb17527b2eaf813843, DIRECT, c107d686becd2d77
+# Liftoff 改用新網域驗證（publisher.vungle.com 新增 app 時要求，2026-12-18）
+liftoff.ai, 6a9a96eb17527b2eaf813843, DIRECT, c107d686becd2d77
 
 # Unity Ads (copied from Unity Dashboard > Monetization > Organization settings > App-ads.txt, 2026-08-28)
 anzu.io, 691e95644e633a6eee2567ee, RESELLER
