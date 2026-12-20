@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Early. A Daily History Trivia Game for iPhone and iPad</title>
+  <meta name="description" content="Early is a daily history trivia game. Seven moments from history every day. Read the headline, type the year, and see how close you were.">
+  <link rel="canonical" href="https://ikuheikure.xyz/apps/early/">
+  <style>
+    :root{--paper:#f7f3ea;--ink:#141414;--red:#c2281c;--small:#6f695c;--hair:#cfc8b8}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Charter,"Iowan Old Style",Georgia,"Times New Roman",serif}
+    .sheet{max-width:760px;margin:0 auto;padding:0 22px}
+    a{color:var(--red)}
+    .label{font:800 12px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    .rule2{border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);height:8px;margin:0}
+
+    .mast{padding:44px 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+    .mast h1{font:700 92px/.86 Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;margin:0;letter-spacing:-.01em}
+    .mast img{width:72px;height:72px;border:1px solid var(--ink);display:block}
+    .folio{display:flex;justify-content:space-between;padding:8px 0 0;color:var(--small)}
+    .lede{font:700 34px/1.18 Didot,"Bodoni 72","Bodoni MT",Georgia,serif;margin:26px 0 10px}
+    .deck{margin:0 0 24px;max-width:32em}
+    .get{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:16px 30px;font:800 14px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+
+    /* 首屏示範：一題一題出，年份打出來，然後揭曉差幾年 */
+    .demo{border:1px solid var(--ink);padding:20px 22px;margin:34px 0 8px;min-height:228px}
+    .demo .q{font:700 25px/1.25 Didot,"Bodoni 72","Bodoni MT",Georgia,serif;margin:10px 0 6px;min-height:2.5em}
+    .demo .y{font:700 76px/1 Didot,"Bodoni 72","Bodoni MT",Georgia,serif;font-variant-numeric:tabular-nums;min-height:76px;transition:color .3s}
+    .demo .y.hit{color:var(--red)}
+    .demo .v{min-height:1.6em;color:var(--small);opacity:0;transition:opacity .4s}
+    .demo .v.on{opacity:1}
+    .demo .v b{color:var(--ink)}
+
+    section{padding:34px 0;border-top:1px solid var(--ink);margin-top:34px}
+    h2{font:700 38px/1 Didot,"Bodoni 72","Bodoni MT",Georgia,serif;margin:0 0 16px}
+    h3{margin:22px 0 4px;color:var(--red)}
+    p{margin:8px 0}
+    .rows{margin:0;padding:0;list-style:none}
+    .rows li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid var(--hair)}
+    .rows li b{flex:0 0 9.5em;font-family:Didot,"Bodoni 72","Bodoni MT",Georgia,serif;font-size:20px}
+    @media (max-width:560px){.mast h1{font-size:70px}.lede{font-size:28px}.rows li{display:block}.rows li b{display:block}}
+    .scores{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink);margin-top:16px}
+    .scores div{padding:12px 6px;text-align:center;border-left:1px solid var(--hair)}
+    .scores div:first-child{border-left:0}
+    .scores b{display:block;font:700 30px/1 Didot,"Bodoni 72","Bodoni MT",Georgia,serif}
+    .scores span{font:600 11px/1.3 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--small)}
+    .small{color:var(--small);font-size:16px}
+    footer{border-top:4px solid var(--ink);margin-top:34px;padding:20px 0 60px;font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  </style>
+</head>
+<body>
+  <div class="sheet">
+
+    <div class="mast">
+      <h1>Early</h1>
+      <img src="icon.png" alt="Early app icon" width="72" height="72">
+    </div>
+    <div class="rule2" style="margin-top:14px"></div>
+    <div class="folio label"><span>Daily history trivia</span><span>iPhone and iPad</span></div>
+
+    <p class="lede">Seven moments from history. When did each one happen?</p>
+    <p class="deck">Read the headline, type the year, and find out how close you were. A new round arrives every day, and it is the same seven questions for everyone.</p>
+    <a class="get" href="https://apps.apple.com/app/id6849858267">Get it on the App Store</a>
+
+    <div class="demo" aria-hidden="true">
+      <div class="label" style="color:var(--red)" id="dn">Question 1 of 7</div>
+      <div class="q" id="dq"></div>
+      <div class="y" id="dy"></div>
+      <div class="v" id="dv"></div>
+    </div>
+    <p class="small">The closer your year, the more points you take home.</p>
+
+    <section>
+      <h2>How it works</h2>
+      <ul class="rows">
+        <li><b>Seven questions</b><span>Each one is a single event, written as a short headline with the date left out.</span></li>
+        <li><b>25 seconds each</b><span>Type a year on the number pad and press Go. If the clock runs out, whatever you have typed is sent in.</span></li>
+        <li><b>Closer is better</b><span>An exact year is worth 100 points. Near misses still score, in four more steps down to 10.</span></li>
+        <li><b>Older gets more room</b><span>A date from the Roman Empire is harder to pin down than one from last century, so the allowed gap widens the further back you go.</span></li>
+        <li><b>Then the story</b><span>Every answer comes with a short note on what happened and a link to read more.</span></li>
+      </ul>
+      <div class="scores">
+        <div><b>100</b><span>Dead on</span></div><div><b>85</b><span>Sharp</span></div><div><b>60</b><span>Warm</span></div><div><b>30</b><span>Ballpark</span></div><div><b>10</b><span>Way off</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What is inside</h2>
+      <ul class="rows">
+        <li><b>The daily round</b><span>One round a day, a score out of 700, and a streak that grows when you come back tomorrow.</span></li>
+        <li><b>Hints</b><span>A hint tells you the century. A second one narrows it to half a century. The first hint in every round is free, and hints never cost points.</span></li>
+        <li><b>The Archive</b><span>Missed a day? A calendar keeps every past round. The last three days are open, and older ones open after a short ad.</span></li>
+        <li><b>Practice</b><span>Play as many extra rounds as you like, with or without the clock.</span></li>
+        <li><b>Stats and badges</b><span>See your average, your best eras and topics, and 35 badges to collect.</span></li>
+        <li><b>A result to share</b><span>Share a tidy card of your round. It hides the answers unless you choose to show them.</span></li>
+      </ul>
+      <p class="small" style="margin-top:18px">Early is free to play with ads. One optional purchase removes the ads, opens the whole Archive, makes every hint free, and lets you practice by era or by topic. It is a single payment and not a subscription.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="small">Effective from December 21, 2026.</p>
+      <p>Early ("the app") is developed and published by the developer listed on its App Store page. This policy explains what information the app handles and how.</p>
+
+      <h3 class="label">No account, stored on your device</h3>
+      <p>The app needs no account and no sign in. Your scores, streak, badges and settings are stored on your device. We do not run a server that receives them.</p>
+
+      <h3 class="label">Advertising</h3>
+      <p>The free version shows ads served by Google AdMob. The first time you open the app, after the short introduction, it asks for the iOS tracking permission. If you allow it, AdMob may use your device's advertising identifier to show more relevant ads. If you decline, you still see ads but they are not based on tracking. You can change your answer at any time in iOS Settings under Privacy and Tracking. To serve and measure ads, AdMob may also process your approximate location derived from your IP address, how you interact with ads, and diagnostic data. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for how Google handles this data. Buying the Early Full Edition removes all advertising from the app.</p>
+
+      <h3 class="label">Analytics</h3>
+      <p>We use Google Firebase Analytics to collect anonymous usage data, for example how many rounds are started and finished, what scores are reached, whether hints are used, and whether the purchase screen was opened. This helps us improve the game. It is not linked to your name, email or any account, and we do not use it to identify you.</p>
+
+      <h3 class="label">Purchases</h3>
+      <p>The in app purchase is processed entirely by Apple. We never see or store your payment details.</p>
+
+      <h3 class="label">Notifications</h3>
+      <p>The daily reminder is optional and off until you turn it on. It is scheduled on your device and does not use a server.</p>
+
+      <h3 class="label">Reporting a mistake</h3>
+      <p>If you report a question from inside the app, it opens an email in your own mail app. We receive only what you choose to send.</p>
+
+      <h3 class="label">Children</h3>
+      <p>The app is a general audience trivia game and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h3 class="label">Changes and contact</h3>
+      <p>If this policy changes, the updated version will be posted on this page with a new date. Questions? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Found a bug, a date that looks wrong, or have an idea? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>. Every question in the game also has a Report a mistake link next to its answer.</p>
+    </section>
+
+    <footer>
+      <a href="https://apps.apple.com/app/id6849858267">Early on the App Store</a><a href="/">All our apps</a>
+    </footer>
+  </div>
+
+  <script>
+    // 示範：題目出現 → 年份一個字一個字打出來 → 揭曉差幾年與分數，三題輪播。
+    const SHOW = [
+      {q: "Astronauts walk on the Moon for the first time", guess: "1969", v: "<b>Dead on.</b> 100 points."},
+      {q: "Gutenberg finishes printing his Bible in Mainz", guess: "1448", v: "The answer was <b>1455</b>. Seven years off. <b>Sharp</b>, 85 points."},
+      {q: "Vesuvius erupts and buries Pompeii", guess: "110", v: "The answer was <b>79</b>. 31 years off. <b>Sharp</b>, 85 points. Older dates get more room."}
+    ];
+    const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    (async function loop() {
+      for (let i = 0; ; i = (i + 1) % SHOW.length) {
+        const s = SHOW[i];
+        $("dn").textContent = "Question " + (i + 1) + " of 7";
+        $("dq").textContent = s.q; $("dy").textContent = ""; $("dy").classList.remove("hit"); $("dv").classList.remove("on");
+        if (still) { $("dy").textContent = s.guess; $("dv").innerHTML = s.v; $("dv").classList.add("on"); return; }
+        await sleep(900);
+        for (const ch of s.guess) { $("dy").textContent += ch; await sleep(330); }
+        await sleep(500);
+        $("dv").innerHTML = s.v; $("dv").classList.add("on"); if (i === 0) $("dy").classList.add("hit");
+        await sleep(3400);
+      }
+    })();
+  </script>
+</body>
+</html>
