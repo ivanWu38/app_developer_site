@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 Million Pixels. Idle Digging Game for iPhone and iPad</title>
+  <meta name="description" content="10 Million Pixels is an idle digging game. Bouncing balls break through a huge world of pixels while you upgrade them, find 24 buried relics and chase one Golden Pixel at the very bottom.">
+  <link rel="canonical" href="https://ikuheikure.xyz/apps/10-million-pixels/">
+  <style>
+    :root{--bg:#1f1a38;--panel:#2c2550;--panelHi:#3a3168;--ink:#f3efff;--sub:#b3a9d6;--butter:#f6d365;--butterFoot:#c79a2c;--dirt:#7259bd;--dirt2:#5f49a6;--gem:#7fd6ef;--edge:rgba(255,255,255,.08)}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-rounded,"SF Pro Rounded","Nunito","Avenir Next",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+    a{color:var(--butter);text-underline-offset:3px}
+    header{padding:54px 0 48px;display:grid;grid-template-columns:1fr 320px;gap:46px;align-items:center}
+    @media (max-width:780px){header{grid-template-columns:1fr;padding-top:34px}}
+    .icon{width:92px;height:92px;border-radius:21px;display:block;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+    h1{font-size:60px;line-height:1;margin:22px 0 12px;font-weight:800;letter-spacing:-.02em}
+    h1 span{color:var(--butter)}
+    @media (max-width:420px){h1{font-size:46px}}
+    .kicker{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gem)}
+    .tagline{font-size:20px;line-height:1.5;margin:14px 0 26px;max-width:24em;color:var(--sub)}
+    .badge{display:inline-block;background:var(--butter);color:#3a2b05;border-radius:16px;padding:11px 26px;box-shadow:0 5px 0 var(--butterFoot);text-decoration:none;font-weight:800;font-size:18px;line-height:1.2}
+    .badge small{display:block;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+    .badge:active{transform:translateY(3px);box-shadow:0 2px 0 var(--butterFoot)}
+    .pit{background:#15112a;border-radius:22px;padding:12px;box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 0 0 1px var(--edge)}
+    canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:12px}
+    .note{font-size:14px;color:var(--sub);text-align:center;margin-top:16px}
+    section{padding:40px 0;border-top:1px solid var(--edge)}
+    h2{font-size:30px;line-height:1.1;margin:0 0 16px;font-weight:800}
+    h3{font-size:17px;margin:24px 0 6px;color:var(--butter)}
+    p{margin:8px 0}
+    .muted{color:var(--sub)}
+    .rules li{margin:7px 0}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:8px}
+    .feat{background:var(--panel);border-radius:18px;padding:16px 18px;box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 var(--edge)}
+    .feat b{display:block;margin-bottom:4px;font-size:17px}
+    .feat p{margin:0;color:var(--sub);font-size:15.5px;line-height:1.55}
+    .privacy p,.privacy li{font-size:16px}
+    footer{padding:28px 0 56px;font-size:14.5px;text-align:center;border-top:1px solid var(--edge)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div>
+        <img class="icon" src="icon.png" alt="10 Million Pixels app icon" width="92" height="92">
+        <h1>10 Million <span>Pixels</span></h1>
+        <div class="kicker">Idle digging game</div>
+        <p class="tagline">Bouncing balls dig through a huge world of pixels. Somewhere at the very bottom, one of them is gold.</p>
+        <a class="badge" href="https://apps.apple.com/app/id6850161310"><small>Download on the</small>App Store</a>
+      </div>
+      <div aria-hidden="true">
+        <div class="pit"><canvas id="pit" width="64" height="80"></canvas></div>
+        <p class="note">Every pixel a ball breaks pays dust.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>How it works</h2>
+      <ul class="rules">
+        <li><b>Balls dig for you.</b> They launch from your station, bounce around and break pixels on their own.</li>
+        <li><b>Every pixel pays dust.</b> Spend it on more balls, harder hits, faster balls and new kinds of ball.</li>
+        <li><b>Find the next station.</b> When a ball uncovers its door, tap Descend to move your launcher deeper.</li>
+        <li><b>Dig with your finger too.</b> Tap or hold anywhere you can see to carve a path yourself.</li>
+        <li><b>Break the seal at the end of each layer</b> to open the next one. The rock gets tougher and the rewards get bigger.</li>
+        <li><b>The balls keep working while you are away.</b> Come back and collect what they dug.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What is down there</h2>
+      <div class="features">
+        <div class="feat"><b>One giant world</b><p>12 layers and 48 stations, more than two million pixels deep. Zoom all the way out to see how far you have come.</p></div>
+        <div class="feat"><b>Eight kinds of ball</b><p>Drillers, blasters, seekers, splitters and more. Each one digs in its own way and has its own upgrades.</p></div>
+        <div class="feat"><b>24 buried relics</b><p>An old boot, a teapot, a tin robot. Dig them out pixel by pixel and they go on your museum wall.</p></div>
+        <div class="feat"><b>Crystals and the Workshop</b><p>Rare crystals buy permanent upgrades that stay with you when you start a new world.</p></div>
+        <div class="feat"><b>24 medals</b><p>Small goals along the way, each with a crystal reward.</p></div>
+        <div class="feat"><b>The Golden Pixel</b><p>Reach the vault under the last layer, take the gold, then start a new world stronger than before.</p></div>
+      </div>
+      <p class="muted" style="margin-top:20px">10 Million Pixels is free to play with ads. One optional purchase removes them, makes the boosts free and adds 50% more dust. It is not a subscription.</p>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="muted">Effective from December 22, 2026.</p>
+      <p>10 Million Pixels ("the app") is developed and published by the developer listed on its App Store page. This policy explains what information the app handles and how.</p>
+
+      <h3>No account, local first</h3>
+      <p>The app needs no account and no sign in. Your progress, relics, medals and settings are stored on your device. We do not run a server that receives them.</p>
+
+      <h3>iCloud backup</h3>
+      <p>If you are signed in to iCloud, the app can keep a backup copy of your save file in your own iCloud storage so you can restore it after reinstalling or on a new device. That copy is handled by Apple under your Apple Account. We cannot see it. You can turn the backup off in the app's Settings.</p>
+
+      <h3>Advertising</h3>
+      <p>The free version shows ads served by Google AdMob. The first time you open the app, after the short tutorial, it asks for the iOS tracking permission. If you allow it, AdMob may use your device's advertising identifier to show more relevant ads. If you decline, you still see ads but they are not based on tracking. You can change your answer at any time in iOS Settings under Privacy and Tracking. To serve and measure ads, AdMob may also process your approximate location derived from your IP address, how you interact with ads, and diagnostic data. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for how Google handles this data. Buying Ad-Free removes all advertising from the app.</p>
+
+      <h3>Analytics</h3>
+      <p>We use Google Firebase Analytics to collect anonymous usage data, for example how many stations are reached, which upgrades are bought, whether a boost was used, and whether the purchase screen was opened. This helps us improve the game. It is not linked to your name, email or any account, and we do not use it to identify you.</p>
+
+      <h3>Purchases</h3>
+      <p>The in app purchase is processed entirely by Apple. We never see or store your payment details.</p>
+
+      <h3>Notifications</h3>
+      <p>The reminder that your offline haul is full is optional and off by default. It is scheduled on your device and does not use a server.</p>
+
+      <h3>Children</h3>
+      <p>The app is a general audience game and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h3>Changes and contact</h3>
+      <p>If this policy changes, the updated version will be posted on this page with a new date. Questions? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Found a bug or have an idea? Email <a href="mailto:wuyuping38@gmail.com">wuyuping38@gmail.com</a>. Screenshots always help.</p>
+    </section>
+
+    <footer>
+      <a href="https://apps.apple.com/app/id6850161310">10 Million Pixels on the App Store</a> · <a href="/">All our apps</a>
+    </footer>
+  </div>
+
+  <script>
+    // 小動畫：幾顆球在 64×80 的小坑裡彈跳挖格子，挖到剩不多就重來。
+    const cv = document.getElementById("pit"), g = cv.getContext("2d"), W = 64, H = 80;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cells, balls, left;
+    function reset() {
+      cells = new Uint8Array(W * H); left = 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const open = y < 12 && Math.abs(x - W / 2) < 14 - y * 0.6;
+        const v = open ? 0 : ((x * 7 + y * 13) % 29 === 0 ? 3 : ((x >> 2) + (y >> 2)) % 5 === 0 ? 2 : 1);
+        cells[y * W + x] = v; if (v) left++;
+      }
+      cells[(H - 3) * W + (W >> 1)] = 4;
+      balls = [];
+      for (let i = 0; i < 6; i++) { const a = Math.PI * (0.2 + 0.6 * i / 5); balls.push({ x: W / 2, y: 4, vx: Math.cos(a) * 0.9, vy: Math.sin(a) * 0.9 }); }
+    }
+    function hit(x, y) {
+      if (x < 0 || x >= W || y < 0) return true;
+      if (y >= H) return true;
+      const i = (y | 0) * W + (x | 0);
+      if (!cells[i]) return false;
+      cells[i] = 0; left--; return true;
+    }
+    function step() {
+      for (const b of balls) {
+        const nx = b.x + b.vx, ny = b.y + b.vy;
+        if (hit(nx, b.y)) b.vx = -b.vx; else b.x = nx;
+        if (hit(b.x, ny)) b.vy = -b.vy; else b.y = ny;
+      }
+      if (left < W * H * 0.12) reset();
+    }
+    const COL = ["#15112a", "#7259bd", "#5f49a6", "#7fd6ef", "#f6d365"];
+    function draw() {
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { g.fillStyle = COL[cells[y * W + x]]; g.fillRect(x, y, 1, 1); }
+      g.fillStyle = "#fff"; for (const b of balls) g.fillRect(b.x | 0, b.y | 0, 1, 1);
+      g.fillStyle = "#f3efff"; g.fillRect(W / 2 - 2, 2, 4, 3);
+    }
+    reset();
+    if (still) { for (let i = 0; i < 2500; i++) step(); draw(); }
+    else (function loop() { for (let i = 0; i < 3; i++) step(); draw(); requestAnimationFrame(loop); })();
+  </script>
+</body>
+</html>
